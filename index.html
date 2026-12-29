@@ -590,12 +590,14 @@
       position: relative;
       width: 100%;
       max-width: 600px;
-      min-height: 290px;
+      min-height: 300px;
       margin: 0 auto;
-      border-radius: 22px;
+      border-radius: 24px;
       overflow: hidden;
-      box-shadow: var(--shadow-md);
-      border: 1.5px solid rgba(200, 142, 75, 0.32);
+      box-shadow:
+        0 22px 52px rgba(138, 78, 86, 0.16),
+        0 6px 18px rgba(200, 142, 75, 0.14);
+      border: 1.5px solid rgba(200, 142, 75, 0.42);
       background: #fffcf7;
       user-select: none;
       -webkit-user-select: none;
@@ -603,58 +605,99 @@
 
     .scratch-secret {
       position: relative;
-      min-height: 290px;
+      min-height: 300px;
       background:
-        radial-gradient(circle at 15% 20%, rgba(209, 116, 126, 0.11), transparent 46%),
-        radial-gradient(circle at 85% 80%, rgba(200, 142, 75, 0.13), transparent 46%),
-        #fffdf9;
+        /* Delicate corner sparkle stars */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M18 8l1.6 5.4L25 15l-5.4 1.6L18 22l-1.6-5.4L11 15l5.4-1.6z' fill='%23c88e4b' fill-opacity='0.34'/%3E%3Ccircle cx='34' cy='18' r='1.6' fill='%23d1747e' fill-opacity='0.32'/%3E%3Ccircle cx='16' cy='32' r='1.3' fill='%23c88e4b' fill-opacity='0.28'/%3E%3C/svg%3E") top 16px left 16px / 64px 64px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M46 42l1.6 5.4L53 49l-5.4 1.6L46 56l-1.6-5.4L39 49l5.4-1.6z' fill='%23c88e4b' fill-opacity='0.34'/%3E%3Ccircle cx='30' cy='46' r='1.6' fill='%23d1747e' fill-opacity='0.32'/%3E%3Ccircle cx='48' cy='32' r='1.3' fill='%23c88e4b' fill-opacity='0.28'/%3E%3C/svg%3E") bottom 16px right 16px / 64px 64px no-repeat,
+        /* Soft satin diagonal sheen */
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.35) 0px,
+          rgba(255, 255, 255, 0.35) 2px,
+          transparent 2px,
+          transparent 10px
+        ),
+        /* Watercolor blush, champagne & rose-petal washes */
+        radial-gradient(ellipse 60% 55% at 10% 15%, rgba(232, 162, 170, 0.28), transparent 65%),
+        radial-gradient(ellipse 55% 50% at 92% 85%, rgba(224, 178, 118, 0.28), transparent 62%),
+        radial-gradient(ellipse 50% 45% at 88% 12%, rgba(238, 200, 180, 0.26), transparent 62%),
+        radial-gradient(ellipse 48% 46% at 14% 88%, rgba(212, 180, 200, 0.2), transparent 62%),
+        linear-gradient(145deg, #fffaf4 0%, #fff4f1 50%, #fdf6ea 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 36px 38px;
+      padding: 40px 42px;
     }
 
     .scratch-secret::before {
       content: "";
       position: absolute;
       inset: 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(200, 142, 75, 0.25);
+      border-radius: 15px;
+      border: 1.2px solid rgba(200, 142, 75, 0.36);
+      pointer-events: none;
+    }
+
+    .scratch-secret::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 11px;
+      border: 1px dashed rgba(209, 116, 126, 0.28);
       pointer-events: none;
     }
 
     .scratch-secret-label {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       color: var(--gold);
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .scratch-secret-label::before,
+    .scratch-secret-label::after {
+      content: "✦";
+      font-size: 0.68rem;
+      color: var(--rose);
+      opacity: 0.75;
     }
 
     .scratch-secret-text {
+      position: relative;
+      z-index: 1;
       font-family: var(--font-hand);
       font-style: italic;
       font-weight: 600;
       font-size: clamp(1.24rem, 3vw, 1.48rem);
-      line-height: 1.48;
+      line-height: 1.5;
       color: var(--ink);
       max-width: 490px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .scratch-voucher {
+      position: relative;
+      z-index: 1;
       display: inline-block;
-      padding: 8px 18px;
+      padding: 9px 20px;
       border-radius: 999px;
-      background: var(--rose-soft);
+      background: linear-gradient(135deg, #fdecef 0%, #f8e5d8 100%);
       color: var(--rose-deep);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: 0.01em;
-      border: 1px dashed rgba(184, 88, 99, 0.45);
+      border: 1px dashed rgba(184, 88, 99, 0.48);
+      box-shadow: 0 6px 16px rgba(184, 88, 99, 0.12);
     }
 
     #scratch-canvas {
@@ -1409,6 +1452,7 @@
     const sCtx = scratchCanvas.getContext("2d", { willReadFrequently: true });
     let isDrawing = false;
     let isRevealed = false;
+    let hasScratched = false;
     let lastPos = null;
     let lastScratchWidth = 0;
 
@@ -1426,44 +1470,108 @@
       const w = scratchCanvas.width;
       const h = scratchCanvas.height;
 
-      // Brushed champagne/rose-gold foil
+      // Luxury rose-gold & champagne silk foil
       sCtx.globalCompositeOperation = "source-over";
       const grad = sCtx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#d8b48a");
-      grad.addColorStop(0.32, "#ecd4b0");
-      grad.addColorStop(0.58, "#cfa172");
-      grad.addColorStop(0.82, "#ebd0aa");
-      grad.addColorStop(1, "#c7926a");
+      grad.addColorStop(0, "#d9a39b");
+      grad.addColorStop(0.22, "#f0d3b8");
+      grad.addColorStop(0.45, "#d8a87e");
+      grad.addColorStop(0.68, "#f3dfd0");
+      grad.addColorStop(0.86, "#cfa096");
+      grad.addColorStop(1, "#c9926e");
       sCtx.fillStyle = grad;
       sCtx.fillRect(0, 0, w, h);
 
-      // Subtle shimmer sparkles
-      for (let i = 0; i < 90; i++) {
+      // Soft pearlescent highlight sheen
+      const sheen = sCtx.createRadialGradient(w * 0.28, h * 0.22, 10, w * 0.28, h * 0.22, w * 0.65);
+      sheen.addColorStop(0, "rgba(255, 252, 246, 0.42)");
+      sheen.addColorStop(0.5, "rgba(255, 240, 232, 0.14)");
+      sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
+      sCtx.fillStyle = sheen;
+      sCtx.fillRect(0, 0, w, h);
+
+      // Subtle brushed silk diagonal lines
+      sCtx.save();
+      sCtx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+      sCtx.lineWidth = 1;
+      for (let x = -h; x < w + h; x += 14) {
+        sCtx.beginPath();
+        sCtx.moveTo(x, 0);
+        sCtx.lineTo(x + h * 0.55, h);
+        sCtx.stroke();
+      }
+      sCtx.restore();
+
+      // Fine shimmer dust
+      for (let i = 0; i < 120; i++) {
         sCtx.fillStyle =
-          i % 2 === 0 ? "rgba(255, 255, 255, 0.24)" : "rgba(120, 76, 40, 0.1)";
+          i % 3 === 0
+            ? "rgba(255, 255, 255, 0.34)"
+            : i % 3 === 1
+              ? "rgba(255, 238, 210, 0.28)"
+              : "rgba(130, 74, 58, 0.11)";
         const x = Math.random() * w;
         const y = Math.random() * h;
         sCtx.beginPath();
-        sCtx.arc(x, y, 1 + Math.random() * 2, 0, Math.PI * 2);
+        sCtx.arc(x, y, 0.8 + Math.random() * 1.9, 0, Math.PI * 2);
         sCtx.fill();
       }
 
-      // Inner foil label
-      sCtx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-      sCtx.lineWidth = 1.5;
-      sCtx.setLineDash([6, 6]);
+      // Delicate 4-point sparkles
+      function drawSparkle(cx, cy, size, alpha) {
+        sCtx.save();
+        sCtx.translate(cx, cy);
+        sCtx.fillStyle = `rgba(255, 250, 242, ${alpha})`;
+        sCtx.beginPath();
+        sCtx.moveTo(0, -size);
+        sCtx.quadraticCurveTo(0, 0, size, 0);
+        sCtx.quadraticCurveTo(0, 0, 0, size);
+        sCtx.quadraticCurveTo(0, 0, -size, 0);
+        sCtx.quadraticCurveTo(0, 0, 0, -size);
+        sCtx.fill();
+        sCtx.restore();
+      }
+      drawSparkle(48, 46, 10, 0.72);
+      drawSparkle(74, 70, 5, 0.55);
+      drawSparkle(w - 50, 52, 9, 0.68);
+      drawSparkle(w - 78, 76, 5, 0.5);
+      drawSparkle(54, h - 48, 8, 0.62);
+      drawSparkle(w - 52, h - 46, 11, 0.75);
+      drawSparkle(w - 84, h - 68, 5, 0.5);
+
+      // Double ornamental inner border
+      sCtx.strokeStyle = "rgba(255, 250, 242, 0.62)";
+      sCtx.lineWidth = 1.4;
       sCtx.strokeRect(14, 14, w - 28, h - 28);
+
+      sCtx.strokeStyle = "rgba(255, 250, 242, 0.38)";
+      sCtx.lineWidth = 1;
+      sCtx.setLineDash([5, 5]);
+      sCtx.strokeRect(21, 21, w - 42, h - 42);
       sCtx.setLineDash([]);
 
-      sCtx.fillStyle = "rgba(68, 45, 34, 0.78)";
-      sCtx.font = "600 22px 'Playfair Display', Georgia, serif";
+      // Foil heading & dainty divider
+      sCtx.fillStyle = "rgba(62, 37, 32, 0.86)";
+      sCtx.font = "400 42px 'Alex Brush', 'Segoe Script', cursive";
       sCtx.textAlign = "center";
       sCtx.textBaseline = "middle";
-      sCtx.fillText("✨ Scratch Here ✨", w / 2, h / 2 - 12);
+      sCtx.fillText("Scratch Here", w / 2, h / 2 - 22);
 
-      sCtx.font = "500 13px 'Plus Jakarta Sans', sans-serif";
-      sCtx.fillStyle = "rgba(68, 45, 34, 0.62)";
-      sCtx.fillText("Drag your finger or cursor across the foil", w / 2, h / 2 + 16);
+      sCtx.strokeStyle = "rgba(62, 37, 32, 0.28)";
+      sCtx.lineWidth = 1;
+      sCtx.beginPath();
+      sCtx.moveTo(w / 2 - 64, h / 2 + 8);
+      sCtx.lineTo(w / 2 - 12, h / 2 + 8);
+      sCtx.moveTo(w / 2 + 12, h / 2 + 8);
+      sCtx.lineTo(w / 2 + 64, h / 2 + 8);
+      sCtx.stroke();
+      sCtx.fillStyle = "rgba(255, 250, 242, 0.82)";
+      sCtx.font = "600 11px sans-serif";
+      sCtx.fillText("✦", w / 2, h / 2 + 8);
+
+      sCtx.font = "500 12.5px 'Plus Jakarta Sans', sans-serif";
+      sCtx.fillStyle = "rgba(62, 37, 32, 0.68)";
+      sCtx.fillText("Rub gently with your finger or cursor", w / 2, h / 2 + 30);
     }
 
     function getPointerPos(e) {
@@ -1519,6 +1627,7 @@
     scratchCanvas.addEventListener("pointerdown", (e) => {
       if (isRevealed) return;
       isDrawing = true;
+      hasScratched = true;
       lastPos = null;
       scratchCanvas.setPointerCapture(e.pointerId);
       scratchAt(getPointerPos(e));
@@ -1549,6 +1658,11 @@
     });
 
     initScratchCard();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (!hasScratched && !isRevealed) initScratchCard();
+      });
+    }
 
     /* ==================== Blow Out the Candle ==================== */
     const cakeBtn = document.getElementById("cake-btn");
