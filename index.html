@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -29,9 +29,10 @@
       --shadow-lg: 0 28px 65px rgba(68, 45, 34, 0.18);
       --radius-lg: 24px;
       --radius-md: 16px;
-      --font-display: "Fraunces", Georgia, serif;
-      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-hand: "Caveat", "Segoe Print", cursive;
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-hand: "Cormorant Garamond", Georgia, serif;
+      --font-script: "Alex Brush", "Segoe Script", cursive;
     }
 
     * {
@@ -146,17 +147,18 @@
     }
 
     .cover-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.85rem, 5.6vw, 2.35rem);
-      line-height: 1.15;
-      font-weight: 600;
+      font-family: var(--font-script);
+      font-size: clamp(2.6rem, 8.2vw, 3.35rem);
+      line-height: 1.08;
+      font-weight: 400;
       margin-bottom: 6px;
       color: var(--ink);
     }
 
     .cover-subtitle {
       font-family: var(--font-hand);
-      font-size: 1.42rem;
+      font-style: italic;
+      font-size: 1.28rem;
       color: var(--ink-muted);
       margin-bottom: 20px;
     }
@@ -351,9 +353,14 @@
     }
 
     .hero h1 .accent {
+      font-family: var(--font-script);
       color: var(--rose);
-      font-style: italic;
-      font-weight: 500;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 1.24em;
+      line-height: 1.05;
+      display: inline-block;
+      padding: 0 4px;
     }
 
     .hero-message {
@@ -582,57 +589,71 @@
     .scratch-wrapper {
       position: relative;
       width: 100%;
-      max-width: 560px;
-      height: 230px;
+      max-width: 600px;
+      min-height: 290px;
       margin: 0 auto;
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
       box-shadow: var(--shadow-md);
-      border: 2px solid rgba(200, 142, 75, 0.28);
+      border: 1.5px solid rgba(200, 142, 75, 0.32);
+      background: #fffcf7;
       user-select: none;
       -webkit-user-select: none;
     }
 
     .scratch-secret {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      min-height: 290px;
       background:
-        radial-gradient(circle at 15% 20%, rgba(209, 116, 126, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(200, 142, 75, 0.16), transparent 45%),
-        #fffcf7;
+        radial-gradient(circle at 15% 20%, rgba(209, 116, 126, 0.11), transparent 46%),
+        radial-gradient(circle at 85% 80%, rgba(200, 142, 75, 0.13), transparent 46%),
+        #fffdf9;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 26px 28px;
+      padding: 36px 38px;
+    }
+
+    .scratch-secret::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(200, 142, 75, 0.25);
+      pointer-events: none;
     }
 
     .scratch-secret-label {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.2em;
       color: var(--gold);
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
     .scratch-secret-text {
-      font-family: var(--font-display);
-      font-size: clamp(1.12rem, 2.8vw, 1.38rem);
-      line-height: 1.4;
+      font-family: var(--font-hand);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.24rem, 3vw, 1.48rem);
+      line-height: 1.48;
       color: var(--ink);
-      margin-bottom: 14px;
+      max-width: 490px;
+      margin-bottom: 20px;
     }
 
     .scratch-voucher {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 8px 18px;
       border-radius: 999px;
       background: var(--rose-soft);
       color: var(--rose-deep);
       font-size: 0.84rem;
       font-weight: 600;
+      letter-spacing: 0.01em;
       border: 1px dashed rgba(184, 88, 99, 0.45);
     }
 
@@ -643,7 +664,7 @@
       height: 100%;
       cursor: crosshair;
       touch-action: none;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.65s ease;
     }
 
     #scratch-canvas.is-revealed {
@@ -655,10 +676,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      margin-top: 16px;
-      font-size: 0.86rem;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       color: var(--ink-muted);
+    }
+
+    #scratch-status {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid rgba(44, 36, 32, 0.06);
     }
 
     /* Candle Cake Moment */
@@ -783,9 +812,10 @@
     }
 
     .wish-result {
-      min-height: 28px;
-      font-family: var(--font-hand);
-      font-size: 1.55rem;
+      min-height: 34px;
+      font-family: var(--font-script);
+      font-size: 2rem;
+      line-height: 1.25;
       color: var(--rose-deep);
       margin-top: 8px;
     }
@@ -816,18 +846,23 @@
     }
 
     .footer-signoff {
-      font-family: var(--font-hand);
-      font-size: 1.7rem;
+      font-family: var(--font-script);
+      font-size: 2.15rem;
+      line-height: 1.2;
       color: var(--ink);
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     @media (max-width: 560px) {
       .card-panel {
         padding: 26px 20px;
       }
-      .scratch-wrapper {
-        height: 250px;
+      .scratch-wrapper,
+      .scratch-secret {
+        min-height: 310px;
+      }
+      .scratch-secret {
+        padding: 30px 24px;
       }
     }
 
@@ -940,7 +975,6 @@
       </div>
       <div class="scratch-controls">
         <span id="scratch-status">0% scratched</span>
-        <button class="btn btn-ghost" id="reset-scratch-btn" type="button">Reset foil</button>
       </div>
     </section>
 
@@ -1398,12 +1432,12 @@
       sCtx.setLineDash([]);
 
       sCtx.fillStyle = "rgba(68, 45, 34, 0.78)";
-      sCtx.font = "600 20px 'Fraunces', Georgia, serif";
+      sCtx.font = "600 22px 'Playfair Display', Georgia, serif";
       sCtx.textAlign = "center";
       sCtx.textBaseline = "middle";
       sCtx.fillText("✨ Scratch Here ✨", w / 2, h / 2 - 12);
 
-      sCtx.font = "500 13px 'DM Sans', sans-serif";
+      sCtx.font = "500 13px 'Plus Jakarta Sans', sans-serif";
       sCtx.fillStyle = "rgba(68, 45, 34, 0.62)";
       sCtx.fillText("Drag your finger or cursor across the foil", w / 2, h / 2 + 16);
     }
@@ -1450,7 +1484,7 @@
       const pct = Math.min(100, Math.round((transparent / total) * 100));
       scratchStatus.textContent = `${pct}% scratched`;
 
-      if (pct >= 46) {
+      if (pct >= 40) {
         isRevealed = true;
         scratchCanvas.classList.add("is-revealed");
         scratchStatus.textContent = "Revealed! ✨";
@@ -1490,7 +1524,6 @@
       }
     });
 
-    document.getElementById("reset-scratch-btn").addEventListener("click", initScratchCard);
     initScratchCard();
 
     /* ==================== Blow Out the Candle ==================== */
