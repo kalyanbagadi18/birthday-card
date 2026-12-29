@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #faf5ee;
+      --bg-soft: #f4ebe0;
+      --paper: #fffdf9;
+      --ink: #2c2420;
+      --ink-muted: #6e5f57;
+      --rose: #d1747e;
+      --rose-deep: #b85863;
+      --rose-soft: #f7e4e6;
+      --gold: #c88e4b;
+      --gold-soft: #f3e4cd;
+      --sage: #7a9483;
+      --border: rgba(44, 36, 32, 0.1);
+      --shadow-sm: 0 6px 20px rgba(68, 45, 34, 0.08);
+      --shadow-md: 0 18px 42px rgba(68, 45, 34, 0.13);
+      --shadow-lg: 0 28px 65px rgba(68, 45, 34, 0.18);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-hand: "Caveat", "Segoe Print", cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(209, 116, 126, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(200, 142, 75, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(122, 148, 131, 0.1), transparent 40%);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Confetti Layer */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Cover / Envelope Screen */
+    .cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(209, 116, 126, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(200, 142, 75, 0.18), transparent 45%),
+        var(--bg);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s;
+    }
+
+    .cover-screen.is-open {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      padding: 38px 28px 34px;
+      text-align: center;
+      background: var(--paper);
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 20px;
+      border: 1px dashed rgba(200, 142, 75, 0.35);
+      pointer-events: none;
+    }
+
+    .cover-eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .lock-icon-wrap {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #e48f98, var(--rose) 58%, var(--rose-deep));
+      box-shadow:
+        0 10px 22px rgba(184, 88, 99, 0.34),
+        inset 0 2px 5px rgba(255, 255, 255, 0.35),
+        inset 0 -4px 8px rgba(96, 30, 38, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      color: #fff6f2;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+    }
+
+    .envelope-card.is-unlocked .lock-icon-wrap {
+      background: radial-gradient(circle at 32% 28%, #98b3a1, var(--sage) 65%, #5d7866);
+      transform: scale(1.12);
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 5.6vw, 2.35rem);
+      line-height: 1.15;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .cover-subtitle {
+      font-family: var(--font-hand);
+      font-size: 1.42rem;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Passcode Slots */
+    .pin-slots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 auto 12px;
+    }
+
+    .pin-sep {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      opacity: 0.65;
+      padding: 0 1px;
+    }
+
+    .pin-box {
+      width: 34px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(44, 36, 32, 0.16);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .pin-box.is-filled {
+      border-color: var(--rose);
+      background: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(209, 116, 126, 0.16);
+    }
+
+    .pin-box.is-active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200, 142, 75, 0.18);
+    }
+
+    .pin-slots.is-error .pin-box {
+      border-color: #c24b57;
+      background: var(--rose-soft);
+      color: #8f2d38;
+    }
+
+    .pin-slots.is-success .pin-box {
+      border-color: var(--sage);
+      background: #eaf2ec;
+      color: #2f4b39;
+    }
+
+    .pin-slots.is-error {
+      animation: shakeX 0.42s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .lock-message {
+      min-height: 22px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      transition: color 0.2s ease;
+    }
+
+    .lock-message.is-error {
+      color: #b4414e;
+      font-weight: 500;
+    }
+
+    .lock-message.is-success {
+      color: #466953;
+      font-weight: 600;
+    }
+
+    /* Numeric Keypad */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 264px;
+      margin: 0 auto;
+    }
+
+    .key-btn {
+      height: 50px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1.18rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .key-btn:hover {
+      background: #fff;
+      border-color: rgba(209, 116, 126, 0.45);
+    }
+
+    .key-btn:active {
+      transform: scale(0.94);
+      background: var(--rose-soft);
+    }
+
+    .key-btn.is-util {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      background: transparent;
+      border-color: rgba(44, 36, 32, 0.08);
+    }
+
+    .key-btn.is-util:hover {
+      background: var(--bg-soft);
+      color: var(--ink);
+    }
+
+    .lock-note {
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      opacity: 0.8;
+    }
+
+    /* Main Page */
+    .page-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s ease 0.15s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+
+    .page-wrapper.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Header / Hero */
+    .hero {
+      text-align: center;
+      padding: 38px 20px 30px;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      background: var(--rose-soft);
+      color: var(--rose-deep);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 7vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .accent {
+      color: var(--rose);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .hero-message {
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .pill-link {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .pill-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-top: 64px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-hint {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Friendship Quiz Card */
+    .card-panel {
+      background: var(--paper);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .quiz-progress {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .quiz-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(44, 36, 32, 0.14);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .quiz-dot.is-active {
+      background: var(--rose);
+      transform: scale(1.25);
+    }
+
+    .quiz-dot.is-done {
+      background: var(--sage);
+    }
+
+    .quiz-question {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      line-height: 1.35;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quiz-option {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--rose);
+      background: #fff;
+      transform: translateX(4px);
+    }
+
+    .quiz-option.is-correct {
+      border-color: var(--sage);
+      background: #eaf2ec;
+      color: #2f4b39;
+    }
+
+    .quiz-option.is-wrong {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: #7d333b;
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+    }
+
+    .quiz-feedback {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-size: 0.95rem;
+      text-align: center;
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .quiz-actions {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(209, 116, 126, 0.32);
+    }
+
+    .btn-primary:hover {
+      background: var(--rose-deep);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      color: var(--ink);
+      background: var(--bg-soft);
+    }
+
+    .quiz-summary {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .quiz-score-big {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      color: var(--rose);
+      margin-bottom: 6px;
+    }
+
+    /* Scratch-to-Reveal Card */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      height: 230px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 2px solid rgba(200, 142, 75, 0.28);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(209, 116, 126, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(200, 142, 75, 0.16), transparent 45%),
+        #fffcf7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 26px 28px;
+    }
+
+    .scratch-secret-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .scratch-secret-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 2.8vw, 1.38rem);
+      line-height: 1.4;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .scratch-voucher {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose-deep);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px dashed rgba(184, 88, 99, 0.45);
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.6s ease;
+    }
+
+    #scratch-canvas.is-revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 16px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    /* Candle Cake Moment */
+    .cake-section {
+      text-align: center;
+    }
+
+    .cake-stage {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 18px auto 16px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 20px 36px 8px;
+    }
+
+    .candle {
+      position: relative;
+      width: 14px;
+      height: 46px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #fff,
+        #fff 5px,
+        #f2b3ba 5px,
+        #f2b3ba 10px
+      );
+      border-radius: 4px 4px 2px 2px;
+      box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.08);
+      z-index: 2;
+    }
+
+    .wick {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 9px;
+      background: #40322b;
+      border-radius: 2px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 26px;
+      border-radius: 50% 50% 42% 42% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 72%, #fff8d6 15%, #ffca52 55%, #f07d32 95%);
+      box-shadow: 0 0 22px rgba(255, 190, 75, 0.78), 0 0 42px rgba(240, 125, 50, 0.35);
+      transform-origin: center bottom;
+      animation: flicker 0.9s ease-in-out infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .cake-stage.is-blown .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2) translateY(-10px);
+    }
+
+    .smoke {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(140, 130, 125, 0.45);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cake-stage.is-blown .smoke {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    .cake-top {
+      width: 146px;
+      height: 36px;
+      background: #fff5f6;
+      border-radius: 14px 14px 6px 6px;
+      border-bottom: 5px solid #f4cfd4;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(44, 36, 32, 0.08);
+    }
+
+    .cake-top::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: -8px;
+      height: 12px;
+      background:
+        radial-gradient(circle at 12px 0, #fff5f6 10px, transparent 11px),
+        radial-gradient(circle at 40px 0, #fff5f6 12px, transparent 13px),
+        radial-gradient(circle at 72px 0, #fff5f6 9px, transparent 10px),
+        radial-gradient(circle at 104px 0, #fff5f6 12px, transparent 13px);
+    }
+
+    .cake-body {
+      width: 146px;
+      height: 50px;
+      background: linear-gradient(180deg, #e7a0a8 0%, #d8838d 100%);
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 10px 22px rgba(68, 45, 34, 0.16);
+    }
+
+    .cake-plate {
+      width: 196px;
+      height: 14px;
+      background: #ede4d8;
+      border-radius: 999px;
+      margin-top: -3px;
+      box-shadow: 0 8px 18px rgba(44, 36, 32, 0.14);
+    }
+
+    .wish-result {
+      min-height: 28px;
+      font-family: var(--font-hand);
+      font-size: 1.55rem;
+      color: var(--rose-deep);
+      margin-top: 8px;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) rotate(-3deg) scaleY(1); }
+      100% { transform: translateX(-50%) rotate(3deg) scaleY(1.07); }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.7; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-20%, -50px) scale(2.8); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 68px;
+      padding-top: 24px;
+      border-top: 1px dashed rgba(44, 36, 32, 0.15);
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-signoff {
+      font-family: var(--font-hand);
+      font-size: 1.7rem;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 560px) {
+      .card-panel {
+        padding: 26px 20px;
+      }
+      .scratch-wrapper {
+        height: 250px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .envelope-card {
+        padding: 32px 18px 28px;
+      }
+      .pin-slots {
+        gap: 4px;
+      }
+      .pin-box {
+        width: 28px;
+        height: 38px;
+        font-size: 1rem;
+        border-radius: 8px;
+      }
+      .pin-sep {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Locked Cover Screen -->
+  <div class="cover-screen" id="cover-screen" role="dialog" aria-modal="true" aria-label="Unlock birthday card">
+    <div class="envelope-card" id="envelope-card">
+      <div class="cover-eyebrow" id="cover-date">Private Delivery</div>
+      <div class="lock-icon-wrap" id="lock-icon" aria-hidden="true">🔒</div>
+      <h1 class="cover-title" id="cover-title">For You</h1>
+      <p class="cover-subtitle" id="cover-subtitle">Enter the 8-digit code to unlock</p>
+
+      <div class="pin-slots" id="pin-slots" aria-label="Passcode digits">
+        <span class="pin-box is-active" data-slot="0"></span>
+        <span class="pin-box" data-slot="1"></span>
+        <span class="pin-box" data-slot="2"></span>
+        <span class="pin-box" data-slot="3"></span>
+        <span class="pin-box" data-slot="4"></span>
+        <span class="pin-box" data-slot="5"></span>
+        <span class="pin-box" data-slot="6"></span>
+        <span class="pin-box" data-slot="7"></span>
+      </div>
+
+      <div class="lock-message" id="lock-message"></div>
+
+      <div class="keypad" id="keypad" aria-label="Numeric keypad">
+        <button class="key-btn" type="button" data-key="1">1</button>
+        <button class="key-btn" type="button" data-key="2">2</button>
+        <button class="key-btn" type="button" data-key="3">3</button>
+        <button class="key-btn" type="button" data-key="4">4</button>
+        <button class="key-btn" type="button" data-key="5">5</button>
+        <button class="key-btn" type="button" data-key="6">6</button>
+        <button class="key-btn" type="button" data-key="7">7</button>
+        <button class="key-btn" type="button" data-key="8">8</button>
+        <button class="key-btn" type="button" data-key="9">9</button>
+        <button class="key-btn is-util" type="button" data-key="clear" aria-label="Clear digits">Clear</button>
+        <button class="key-btn" type="button" data-key="0">0</button>
+        <button class="key-btn is-util" type="button" data-key="back" aria-label="Delete last digit">⌫</button>
+      </div>
+
+      <div class="lock-note">You can also type using your keyboard.</div>
+    </div>
+  </div>
+
+  <!-- Main Card Content -->
+  <main class="page-wrapper" id="main-content">
+    <header class="hero">
+      <div class="hero-badge" id="hero-badge">Birthday Edition</div>
+      <h1>Happy Birthday, <span class="accent" id="her-name-heading">Bestie</span>!</h1>
+      <p class="hero-message" id="hero-message"></p>
+      <nav class="quick-nav" aria-label="Card sections">
+        <a class="pill-link" href="#quiz">🎯 Birthday Quiz</a>
+        <a class="pill-link" href="#scratch">✨ Secret Wish</a>
+        <a class="pill-link" href="#cake">🎂 Make a Wish</a>
+      </nav>
+    </header>
+
+    <!-- 1. Birthday Mini-Quiz -->
+    <section class="section" id="quiz">
+      <div class="section-header">
+        <div class="section-kicker">Chapter 01</div>
+        <h2 class="section-title">The Shireen Bhanu Birthday Quiz</h2>
+        <p class="section-hint">A totally unofficial, zero-pressure quiz for turning 19.</p>
+      </div>
+      <div class="card-panel" id="quiz-container"></div>
+    </section>
+
+    <!-- 2. Scratch-to-Reveal Wish -->
+    <section class="section" id="scratch">
+      <div class="section-header">
+        <div class="section-kicker">Chapter 02</div>
+        <h2 class="section-title">Scratch to Reveal Your Wish</h2>
+        <p class="section-hint">Rub the gold foil with your finger or mouse to uncover what's underneath.</p>
+      </div>
+      <div class="scratch-wrapper" id="scratch-wrapper">
+        <div class="scratch-secret">
+          <div class="scratch-secret-label">Your Hidden Note</div>
+          <p class="scratch-secret-text" id="secret-wish-text"></p>
+          <span class="scratch-voucher" id="secret-voucher"></span>
+        </div>
+        <canvas id="scratch-canvas" aria-label="Scratch foil surface"></canvas>
+      </div>
+      <div class="scratch-controls">
+        <span id="scratch-status">0% scratched</span>
+        <button class="btn btn-ghost" id="reset-scratch-btn" type="button">Reset foil</button>
+      </div>
+    </section>
+
+    <!-- 4. Blow Out the Candle -->
+    <section class="section cake-section" id="cake">
+      <div class="section-header">
+        <div class="section-kicker">Final Step</div>
+        <h2 class="section-title">Make a Wish &amp; Blow Out the Candle</h2>
+        <p class="section-hint">Close your eyes for a second, then tap the cake.</p>
+      </div>
+      <div class="card-panel">
+        <button class="cake-stage" id="cake-btn" type="button" aria-label="Tap to blow out the birthday candle">
+          <div class="candle">
+            <div class="wick"></div>
+            <div class="flame"></div>
+            <div class="smoke"></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-body"></div>
+          <div class="cake-plate"></div>
+        </button>
+        <div class="wish-result" id="wish-result">Tap the cake when your wish is ready.</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Made just for your birthday.</div>
+      <div class="footer-signoff" id="sender-signoff">— From Me</div>
+    </footer>
+  </main>
+
+  <script>
+    /* ============================================================
+       CUSTOMIZE EVERYTHING HERE!
+       Edit names, messages, quiz questions & secret wish.
+    ============================================================ */
+    const CARD_CONFIG = {
+      herName: "Shireen Bhanu", // Change to her name
+      senderName: "Your Friend", // Change to your name
+      passcode: "31122007", // 8-digit unlock code
+      dateLabel: "Private Delivery • Locked Surprise",
+      heroBadge: "31 • 12 • 2007  •  Chapter 19 ✨",
+      heroMessage:
+        "I didn't want to send just another plain birthday text, so I put together a tiny corner of the internet just for you. Play the quiz, scratch your secret wish, and blow out the candle at the end.",
+
+      quiz: [
+        {
+          question: "Born on December 31 — what is the coolest perk of your birthday?",
+          options: [
+            "The whole world counts down with fireworks at midnight for you",
+            "Extra homework before the New Year",
+            "People forget it's winter",
+            "Nothing special about December 31"
+          ],
+          answerIndex: 0,
+          rightReply: "Exactly! Basically the entire planet throws a countdown party for your birthday. 🎆",
+          wrongReply: "No way — the whole world literally launches fireworks at midnight for your birthday! 🎆"
+        },
+        {
+          question: "Born on 31-12-2007 means you are officially stepping into which chapter?",
+          options: [
+            "Chapter 16",
+            "Chapter 19 — last year of being a teen!",
+            "Chapter 25",
+            "Chapter 100 (wise legend)"
+          ],
+          answerIndex: 1,
+          rightReply: "Chapter 19 unlocked! Make this last teen year the most unforgettable one yet. ✨",
+          wrongReply: "Close! It's officially Chapter 19 — your last teen year, so make every moment count! ✨"
+        },
+        {
+          question: "What kind of energy does a true Capricorn queen (Dec 31) bring?",
+          options: [
+            "Calm, ambitious, and quietly unstoppable",
+            "Always losing her phone in her own hand",
+            "Zero standards and zero goals",
+            "Strict robot with no humor"
+          ],
+          answerIndex: 0,
+          rightReply: "100% facts! Determined, thoughtful, and secretly the funniest one in the room.",
+          wrongReply: "Haha maybe you lose your phone once in a while, but it's definitely calm, ambitious, and unstoppable!"
+        },
+        {
+          question: "What's the official best way to celebrate a birthday on New Year's Eve?",
+          options: [
+            "Sleeping at 8 PM and skipping cake",
+            "Checking emails all night",
+            "Good food, favorite music, laughs & a big wish at midnight",
+            "Doing chores in silence"
+          ],
+          answerIndex: 2,
+          rightReply: "Approved! Cake, good vibes, great people, and midnight wishes only.",
+          wrongReply: "Definitely NOT that! Only good food, favorite music, laughs, and cake are allowed."
+        },
+        {
+          question: "Final question: what do you deserve way more of in 2027?",
+          options: [
+            "Stressful deadlines and late texts",
+            "Bad Wi-Fi and traffic jams",
+            "Soft mornings, big wins, genuine happiness & zero stress",
+            "Unwanted advice"
+          ],
+          answerIndex: 2,
+          rightReply: "Always the right answer! Wishing you all of that and so much more. 💖",
+          wrongReply: "Nope! Only soft mornings, big wins, genuine happiness, and zero stress are allowed for you."
+        }
+      ],
+
+      secretWish:
+        "Happy 19th Birthday, Shireen Bhanu! Being born on the very last day of the year means you get to close one chapter and start a brand-new one with fireworks. May your 19th year bring peace, loud laughter, proud moments, and everything your heart hopes for.",
+      voucherText: "🎟️ Birthday Voucher: Good for 1 coffee & dessert treat, on me!",
+      blownWishMessage: "Wish locked in for Chapter 19 ✨ Happy Birthday, "
+    };
+
+    /* ==================== Hydrate Copy ==================== */
+    document.title = `Happy Birthday, ${CARD_CONFIG.herName}! ✨`;
+    document.getElementById("cover-date").textContent = CARD_CONFIG.dateLabel;
+    document.getElementById("cover-title").textContent = `For ${CARD_CONFIG.herName}`;
+    document.getElementById("hero-badge").textContent = CARD_CONFIG.heroBadge;
+    document.getElementById("her-name-heading").textContent = CARD_CONFIG.herName;
+    document.getElementById("hero-message").textContent = CARD_CONFIG.heroMessage;
+    document.getElementById("secret-wish-text").textContent = CARD_CONFIG.secretWish;
+    document.getElementById("secret-voucher").textContent = CARD_CONFIG.voucherText;
+    document.getElementById("sender-signoff").textContent = `— ${CARD_CONFIG.senderName}`;
+
+    /* ==================== Confetti Engine ==================== */
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiFrame = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 95, originY = 0.45) {
+      const palette = ["#d1747e", "#c88e4b", "#f3c7a2", "#7a9483", "#f6d6db", "#e8b45c"];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 8;
+        confettiPieces.push({
+          x: window.innerWidth * (0.25 + Math.random() * 0.5),
+          y: window.innerHeight * originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (4 + Math.random() * 4),
+          size: 5 + Math.random() * 6,
+          color: palette[i % palette.length],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10,
+          gravity: 0.19,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.008,
+          shape: Math.random() > 0.4 ? "rect" : "circle"
+        });
+      }
+      if (!confettiFrame) animateConfetti();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces = confettiPieces.filter((p) => p.life > 0.02);
+
+      for (const p of confettiPieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.99;
+        p.rotation += p.rotSpeed;
+        p.life -= p.decay;
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rotation * Math.PI) / 180);
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.fillStyle = p.color;
+        if (p.shape === "rect") {
+          cCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        } else {
+          cCtx.beginPath();
+          cCtx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+        cCtx.restore();
+      }
+
+      if (confettiPieces.length > 0) {
+        confettiFrame = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiFrame = null;
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /* ==================== Passcode Lock ==================== */
+    const coverScreen = document.getElementById("cover-screen");
+    const envelopeCard = document.getElementById("envelope-card");
+    const lockIcon = document.getElementById("lock-icon");
+    const pinSlots = document.getElementById("pin-slots");
+    const pinBoxes = pinSlots.querySelectorAll(".pin-box");
+    const lockMessage = document.getElementById("lock-message");
+    const mainContent = document.getElementById("main-content");
+
+    let enteredCode = "";
+    let lockBusy = false;
+    let isCardUnlocked = false;
+    lockMessage.textContent = "";
+
+    function updatePinUI() {
+      pinBoxes.forEach((box, idx) => {
+        const ch = enteredCode[idx] || "";
+        box.textContent = ch;
+        box.classList.toggle("is-filled", ch !== "");
+        box.classList.toggle("is-active", !isCardUnlocked && idx === enteredCode.length);
+      });
+    }
+
+    function unlockCard() {
+      isCardUnlocked = true;
+      lockBusy = true;
+      pinSlots.classList.remove("is-error");
+      pinSlots.classList.add("is-success");
+      envelopeCard.classList.add("is-unlocked");
+      lockIcon.textContent = "🔓";
+      lockMessage.className = "lock-message is-success";
+      lockMessage.textContent = "Unlocked! Happy Birthday ✨";
+
+      setTimeout(() => {
+        coverScreen.classList.add("is-open");
+        mainContent.classList.add("is-visible");
+        launchConfetti(115, 0.5);
+        setTimeout(initScratchCard, 120);
+      }, 480);
+    }
+
+    function rejectCode() {
+      lockBusy = true;
+      pinSlots.classList.add("is-error");
+      lockMessage.className = "lock-message is-error";
+      lockMessage.textContent = "Wrong code. Try again!";
+
+      setTimeout(() => {
+        enteredCode = "";
+        pinSlots.classList.remove("is-error");
+        lockMessage.className = "lock-message";
+        lockMessage.textContent = "";
+        updatePinUI();
+        lockBusy = false;
+      }, 850);
+    }
+
+    function handleLockInput(key) {
+      if (isCardUnlocked || lockBusy) return;
+
+      if (key === "clear") {
+        enteredCode = "";
+        updatePinUI();
+        return;
+      }
+
+      if (key === "back") {
+        enteredCode = enteredCode.slice(0, -1);
+        updatePinUI();
+        return;
+      }
+
+      if (/^\d$/.test(key) && enteredCode.length < CARD_CONFIG.passcode.length) {
+        enteredCode += key;
+        updatePinUI();
+        if (enteredCode.length === CARD_CONFIG.passcode.length) {
+          if (enteredCode === CARD_CONFIG.passcode) {
+            unlockCard();
+          } else {
+            rejectCode();
+          }
+        }
+      }
+    }
+
+    document.getElementById("keypad").addEventListener("click", (e) => {
+      const btn = e.target.closest(".key-btn");
+      if (!btn) return;
+      handleLockInput(btn.dataset.key);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (isCardUnlocked) return;
+      if (e.key >= "0" && e.key <= "9") {
+        e.preventDefault();
+        handleLockInput(e.key);
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        handleLockInput("back");
+      } else if (e.key === "Escape" || e.key === "Delete") {
+        e.preventDefault();
+        handleLockInput("clear");
+      }
+    });
+
+    /* ==================== Friendship Quiz ==================== */
+    const quizContainer = document.getElementById("quiz-container");
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuiz() {
+      const total = CARD_CONFIG.quiz.length;
+
+      if (quizIndex >= total) {
+        const verdict =
+          quizScore === total
+            ? "Certified best-friend status unlocked 🏆"
+            : quizScore >= Math.ceil(total / 2)
+              ? "Pretty iconic friendship score if you ask me ✨"
+              : "Zero points lost — we clearly just need more hangouts 😉";
+
+        quizContainer.innerHTML = `
+          <div class="quiz-summary">
+            <div class="quiz-score-big">${quizScore} / ${total}</div>
+            <p class="quiz-question" style="margin-bottom: 12px;">${verdict}</p>
+            <p class="section-hint" style="margin-bottom: 22px;">Now scroll down and scratch your secret birthday note.</p>
+            <button class="btn btn-ghost" id="retry-quiz-btn" type="button">Play again</button>
+          </div>
+        `;
+        document.getElementById("retry-quiz-btn").addEventListener("click", () => {
+          quizIndex = 0;
+          quizScore = 0;
+          quizAnswered = false;
+          renderQuiz();
+        });
+        return;
+      }
+
+      const q = CARD_CONFIG.quiz[quizIndex];
+      const dots = CARD_CONFIG.quiz
+        .map((_, idx) => {
+          const cls = idx < quizIndex ? "is-done" : idx === quizIndex ? "is-active" : "";
+          return `<span class="quiz-dot ${cls}"></span>`;
+        })
+        .join("");
+
+      const options = q.options
+        .map(
+          (opt, idx) =>
+            `<button class="quiz-option" type="button" data-idx="${idx}"><span>${opt}</span><span class="opt-mark"></span></button>`
+        )
+        .join("");
+
+      quizContainer.innerHTML = `
+        <div class="quiz-progress" aria-label="Question ${quizIndex + 1} of ${total}">${dots}</div>
+        <h3 class="quiz-question">${q.question}</h3>
+        <div class="quiz-options">${options}</div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <div class="quiz-actions" id="quiz-actions" style="display:none;">
+          <button class="btn btn-primary" id="next-quiz-btn" type="button">
+            ${quizIndex === total - 1 ? "See result" : "Next question →"}
+          </button>
+        </div>
+      `;
+
+      quizAnswered = false;
+      const optionBtns = quizContainer.querySelectorAll(".quiz-option");
+      const feedbackEl = document.getElementById("quiz-feedback");
+      const actionsEl = document.getElementById("quiz-actions");
+
+      optionBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const chosen = Number(btn.dataset.idx);
+          const isRight = chosen === q.answerIndex;
+
+          if (isRight) {
+            quizScore++;
+            btn.classList.add("is-correct");
+            btn.querySelector(".opt-mark").textContent = "✓";
+            feedbackEl.textContent = q.rightReply;
+          } else {
+            btn.classList.add("is-wrong");
+            btn.querySelector(".opt-mark").textContent = "×";
+            const rightBtn = quizContainer.querySelector(`.quiz-option[data-idx="${q.answerIndex}"]`);
+            if (rightBtn) {
+              rightBtn.classList.add("is-correct");
+              rightBtn.querySelector(".opt-mark").textContent = "✓";
+            }
+            feedbackEl.textContent = q.wrongReply;
+          }
+
+          optionBtns.forEach((b) => (b.disabled = true));
+          feedbackEl.classList.add("is-visible");
+          actionsEl.style.display = "block";
+        });
+      });
+
+      document.getElementById("next-quiz-btn").addEventListener("click", () => {
+        quizIndex++;
+        renderQuiz();
+      });
+    }
+    renderQuiz();
+
+    /* ==================== Scratch-to-Reveal Canvas ==================== */
+    const scratchCanvas = document.getElementById("scratch-canvas");
+    const scratchWrapper = document.getElementById("scratch-wrapper");
+    const scratchStatus = document.getElementById("scratch-status");
+    const sCtx = scratchCanvas.getContext("2d", { willReadFrequently: true });
+    let isDrawing = false;
+    let isRevealed = false;
+    let lastPos = null;
+    let lastScratchWidth = 0;
+
+    function initScratchCard() {
+      const rect = scratchWrapper.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      lastScratchWidth = Math.round(rect.width);
+      scratchCanvas.width = lastScratchWidth;
+      scratchCanvas.height = Math.round(rect.height);
+      scratchCanvas.classList.remove("is-revealed");
+      isRevealed = false;
+      scratchStatus.textContent = "0% scratched";
+
+      const w = scratchCanvas.width;
+      const h = scratchCanvas.height;
+
+      // Brushed champagne/rose-gold foil
+      sCtx.globalCompositeOperation = "source-over";
+      const grad = sCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#d8b48a");
+      grad.addColorStop(0.32, "#ecd4b0");
+      grad.addColorStop(0.58, "#cfa172");
+      grad.addColorStop(0.82, "#ebd0aa");
+      grad.addColorStop(1, "#c7926a");
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, w, h);
+
+      // Subtle shimmer sparkles
+      for (let i = 0; i < 90; i++) {
+        sCtx.fillStyle =
+          i % 2 === 0 ? "rgba(255, 255, 255, 0.24)" : "rgba(120, 76, 40, 0.1)";
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        sCtx.beginPath();
+        sCtx.arc(x, y, 1 + Math.random() * 2, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      // Inner foil label
+      sCtx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+      sCtx.lineWidth = 1.5;
+      sCtx.setLineDash([6, 6]);
+      sCtx.strokeRect(14, 14, w - 28, h - 28);
+      sCtx.setLineDash([]);
+
+      sCtx.fillStyle = "rgba(68, 45, 34, 0.78)";
+      sCtx.font = "600 20px 'Fraunces', Georgia, serif";
+      sCtx.textAlign = "center";
+      sCtx.textBaseline = "middle";
+      sCtx.fillText("✨ Scratch Here ✨", w / 2, h / 2 - 12);
+
+      sCtx.font = "500 13px 'DM Sans', sans-serif";
+      sCtx.fillStyle = "rgba(68, 45, 34, 0.62)";
+      sCtx.fillText("Drag your finger or cursor across the foil", w / 2, h / 2 + 16);
+    }
+
+    function getPointerPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * scratchCanvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * scratchCanvas.height
+      };
+    }
+
+    function scratchAt(pos) {
+      sCtx.globalCompositeOperation = "destination-out";
+      sCtx.lineCap = "round";
+      sCtx.lineJoin = "round";
+      sCtx.lineWidth = 52;
+      if (lastPos) {
+        sCtx.beginPath();
+        sCtx.moveTo(lastPos.x, lastPos.y);
+        sCtx.lineTo(pos.x, pos.y);
+        sCtx.stroke();
+      } else {
+        sCtx.beginPath();
+        sCtx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+      lastPos = pos;
+    }
+
+    function checkScratchProgress() {
+      if (isRevealed) return;
+      const { width, height } = scratchCanvas;
+      const data = sCtx.getImageData(0, 0, width, height).data;
+      let transparent = 0;
+      const stride = 16; // sample every 4th pixel for speed
+      let total = 0;
+
+      for (let i = 3; i < data.length; i += stride) {
+        total++;
+        if (data[i] < 128) transparent++;
+      }
+
+      const pct = Math.min(100, Math.round((transparent / total) * 100));
+      scratchStatus.textContent = `${pct}% scratched`;
+
+      if (pct >= 46) {
+        isRevealed = true;
+        scratchCanvas.classList.add("is-revealed");
+        scratchStatus.textContent = "Revealed! ✨";
+        launchConfetti(85, 0.6);
+      }
+    }
+
+    scratchCanvas.addEventListener("pointerdown", (e) => {
+      if (isRevealed) return;
+      isDrawing = true;
+      lastPos = null;
+      scratchCanvas.setPointerCapture(e.pointerId);
+      scratchAt(getPointerPos(e));
+    });
+
+    scratchCanvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing || isRevealed) return;
+      scratchAt(getPointerPos(e));
+    });
+
+    scratchCanvas.addEventListener("pointerup", () => {
+      if (!isDrawing) return;
+      isDrawing = false;
+      lastPos = null;
+      checkScratchProgress();
+    });
+
+    scratchCanvas.addEventListener("pointercancel", () => {
+      isDrawing = false;
+      lastPos = null;
+    });
+
+    window.addEventListener("resize", () => {
+      const nextWidth = Math.round(scratchWrapper.getBoundingClientRect().width);
+      if (!isRevealed && nextWidth > 0 && Math.abs(nextWidth - lastScratchWidth) > 12) {
+        initScratchCard();
+      }
+    });
+
+    document.getElementById("reset-scratch-btn").addEventListener("click", initScratchCard);
+    initScratchCard();
+
+    /* ==================== Blow Out the Candle ==================== */
+    const cakeBtn = document.getElementById("cake-btn");
+    const wishResult = document.getElementById("wish-result");
+    let candleBlown = false;
+
+    cakeBtn.addEventListener("click", () => {
+      candleBlown = !candleBlown;
+      cakeBtn.classList.toggle("is-blown", candleBlown);
+      if (candleBlown) {
+        wishResult.textContent = `${CARD_CONFIG.blownWishMessage}${CARD_CONFIG.herName}!`;
+        launchConfetti(100, 0.72);
+      } else {
+        wishResult.textContent = "Relit! Tap again whenever you want another wish.";
+      }
+    });
+  </script>
+</body>
+</html>
